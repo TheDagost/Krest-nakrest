@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - index.html          # новая версия игры собирается сама
+      - icon.png            # новая иконка тоже запускает сборку
       - .github/workflows/apk.yml
 
 jobs:
@@ -29,6 +30,13 @@ jobs:
           npm install @capacitor/core@9 @capacitor/cli@9 @capacitor/android@9
           npx cap init KrestNakrest com.krestnakrest.game --web-dir www
           npx cap add android
+          # иконка приложения из icon.png (если файл есть в репозитории)
+          if [ -f ../icon.png ]; then
+            mkdir -p assets
+            cp ../icon.png assets/icon.png
+            npm install --save-dev @capacitor/assets@4
+            npx capacitor-assets generate --android
+          fi
           # название под значком и разрешение на вибрацию
           sed -i 's/>KrestNakrest</>Крест-накрест</g' android/app/src/main/res/values/strings.xml
           sed -i 's#</manifest>#    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
