@@ -37,9 +37,10 @@ jobs:
             npm install --save-dev @capacitor/assets@4
             npx capacitor-assets generate --android
           fi
-          # название под значком и разрешение на вибрацию
+          # название под значком
           sed -i 's/>KrestNakrest</>Крест-накрест</g' android/app/src/main/res/values/strings.xml
-          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
+          # вибрация и камера (сканирование QR-кода в режиме «Рядом»)
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
 
       - name: Собрать APK
         run: |
